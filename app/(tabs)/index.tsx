@@ -34,49 +34,55 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.PaiDeTodos}>
       <View style={styles.header}>
-            <TouchableOpacity style={styles.heart}> ♡</TouchableOpacity>
-        <Image
+        <View style={styles.topo}>
+            <TouchableOpacity style={styles.heart}> 👤</TouchableOpacity>
+         <Image
           source={require("../../assets/images/imagem11.png")}
           style={styles.logo}
-        />
+         />
             <TouchableOpacity style={styles.heart}> ♡</TouchableOpacity>
+        </View>
+        <View style={styles.pesquisa}>
+          <TextInput
+             style={styles.input}
+             placeholder="O que você precisa?..."
+             placeholderTextColor="#afafaf"
+         />
 
-        <TextInput
-          style={styles.input}
-          placeholder="O que você precisa?..."
-          placeholderTextColor="#afafaf"
-        />
-
-        <TouchableOpacity style={styles.btnBusca}>
-          🔎︎
-        </TouchableOpacity>
+          <TouchableOpacity style={styles.btnBusca}>
+             🔎︎
+             </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.container}>
         <View style={styles.box1}>
-        <TouchableOpacity style={styles.cardCategoria}>
-           <Image
-            source={require("../../assets/images/imagem9.png")}
-            style={styles.icon}
-          />
-          <Text style={styles.textCategoria}>Pássaros</Text>
-        </TouchableOpacity>
+           <TouchableOpacity style={styles.cardCategoria}>
+              <Image
+               source={require("../../assets/images/imagem9.png")}
+               style={styles.icon}
+            />
+            <Text style={styles.textCategoria}>Pássaros</Text>
+            </TouchableOpacity>
 
-        <TouchableOpacity style={styles.cardCategoria}>
-           <Image
-            source={require("../../assets/images/imagem8.png")}
-            style={styles.icon}
-          />
-          <Text style={styles.textCategoria}>Peixes</Text>
-        </TouchableOpacity>
+            <TouchableOpacity style={styles.cardCategoria}>
+              <Image
+               source={require("../../assets/images/imagem8.png")}
+               style={styles.icon}
+            />
+            <Text style={styles.textCategoria}>Peixes</Text>
+            </TouchableOpacity>
 
-        <TouchableOpacity style={styles.cardCategoria}>
-           <Image
-            source={require("../../assets/images/imagem10.png")}
-            style={styles.icon}
+            <TouchableOpacity style={styles.cardCategoria}>
+              <Image
+               source={require("../../assets/images/imagem10.png")}
+               style={styles.icon}
           />
           <Text style={styles.textCategoria}>Outros Pets</Text>
-        </TouchableOpacity>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.box1dois}>
 
         <TouchableOpacity style={styles.cardCategoriaGrande}>
            <Image
@@ -153,6 +159,23 @@ export default function HomeScreen() {
         </View>
 
       </View>
+      <View style={styles.barradeBaixo}>
+        <TouchableOpacity
+          text="🏪"
+        />
+        <TouchableOpacity
+          text="💉"
+        />
+        <TouchableOpacity
+          text="✂️"
+        />
+        <TouchableOpacity
+          text="🏅"
+        />
+        <TouchableOpacity
+          text="🛒"
+        />
+      </View>
       </View>
     </ScrollView>
   );
@@ -165,14 +188,27 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
   },
+  topo: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+    paddingHorizontal: 15,
+    marginTop: 20,
+  },
+  pesquisa: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 20,
+    width: "90%",
+  },
 
   logo: {
-    width: 50,
-    height:50,
+    width: 100,
+    height: 100,
     fontWeight: "bold",
     color: "#d8a628",
   },
@@ -181,10 +217,10 @@ const styles = StyleSheet.create({
     fontSize: 28,
   },
 
-  searchArea: {
+ searchArea: {
     flexDirection: "row",
     alignItems: "center",
-    marginTop: 20,
+    marginTop: 2,
     gap: 10,
   },
 
@@ -205,20 +241,22 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  containerCategorias: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
+  container: {
+    paddingHorizontal: 15,
     marginTop: 20,
+  },
+
+  containerCategorias: {
+    gap: 10,
   },
 
   cardCategoria: {
     width: "31%",
     backgroundColor: "#a8ab35",
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 8,
+    padding: 8,
     alignItems: "center",
-    marginBottom: 10,
+    margin: 5,
   },
 
   cardCategoriaGrande: {
@@ -230,8 +268,8 @@ const styles = StyleSheet.create({
   },
 
   icon: {
-    width: 30,
-    height:30
+    width: 40,
+    height: 40,
   },
 
   textCategoria: {
@@ -245,12 +283,18 @@ const styles = StyleSheet.create({
   },
   box1:{
     flexDirection:'row'
+    
+  },
+  box1dois:{
+    flexDirection:'row',
+    justifyContent:'space-between',
+    marginTop: 2,
   },
   image: {
-    width: width - 30,
-    height: 220,
-    borderRadius: 0,
-    resizeMode: "stretch",
+    width: width - 40,
+    height: 250,
+    borderRadius: 8,
+    resizeMode: "cover",
   },
 
   dots: {
@@ -289,11 +333,12 @@ const styles = StyleSheet.create({
   },
 
   cardOferta: {
-    width: "48%",
-    backgroundColor: "#fff",
-    borderRadius: 15,
+    width: "46%",
+    backgroundColor: "#ffffff",
+    borderRadius: 10,
     padding: 10,
-  },
+    borderWidth: 1,
+    borderColor: "#ddd",},
 
   imagemOferta: {
     width: "100%",
@@ -312,5 +357,16 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     color: "#7c8b22",
+  },
+
+  barradeBaixo: {
+    height: 60,
+    backgroundColor: "#fbff79",
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    position: "absolute",
+    bottom: 0,
+    width: "100%",
   },
 });
